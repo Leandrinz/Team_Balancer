@@ -13,7 +13,7 @@ public class Funcoes {
     public void menu(){
         System.out.println("================================");
         System.out.println("Escolha uma das opções abaixo: ");
-        System.out.println("1 - Adicionar Jogador");
+        System.out.println("1 - Adicionar Jogadores");
         System.out.println("2 - Mostrar Jogadores");
         System.out.println("3 - Sortear times");
         System.out.println("4 - Sair");
@@ -21,19 +21,14 @@ public class Funcoes {
     }
 
     public void ordenar(Jogador[] jogadores, int jogadoresAdicionados){
-        for (int i = 0; i < jogadoresAdicionados; i++){
-            if (i == (jogadoresAdicionados - 1)){
-                continue;
+        for (int i = 0; i < jogadoresAdicionados - 1; i++){
+            for (int j = 0; j < jogadoresAdicionados - 1 - i; j++){
+                if (jogadores[j].habilidade < jogadores[j + 1].habilidade){
+                    Jogador temporario = jogadores[j];
+                    jogadores[j] = jogadores[j +1];
+                    jogadores[j + 1] = temporario;
+                }
             }
-            else if (jogadores[i].habilidade < jogadores[i+1].habilidade){
-                    Jogador temporario = jogadores[i+1];
-                    jogadores[i+1] = jogadores[i];
-                    jogadores[i] = temporario;
-            }
-            else{
-                continue;
-            }
-
         }
     }
 
@@ -61,11 +56,21 @@ public class Funcoes {
         }
     }
 
-    public void opcao3(Jogador[] jogadores, int JogadoresPorTime){
-        int TotalDeTimes = jogadores.length / JogadoresPorTime;
+    public void opcao3(Jogador[] jogadores, int jogadoresPorTime, int numeroTotalJogadores){
+        Times times = new Times();
+        int totalTimes = (int) Math.ceil(numeroTotalJogadores / jogadoresPorTime);
+        Sorteador sorteio = new Sorteador();
 
-        Jogador[][] Times = new Jogador[TotalDeTimes][JogadoresPorTime];
+        times = sorteio.sorteio(jogadores, totalTimes, numeroTotalJogadores);
 
-
+        System.out.println("TIMES SORTEADOS");
+        for(int timeX = 0; timeX < totalTimes; timeX++){
+            double forcaTime = times.calculoOverrallTime(times.equipes[timeX], times.equipes[timeX].length);
+            System.out.println("TIME "+(timeX+1)+":");
+            System.out.println("Overrall: "+forcaTime);
+            for (int posicao = 0; posicao < times.equipes[timeX].length; posicao++){
+                System.out.println(times.equipes[timeX][posicao].nome + " - "+times.equipes[timeX][posicao].habilidade);
+            }
+        }
     }
 }

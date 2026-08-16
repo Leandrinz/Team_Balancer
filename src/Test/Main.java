@@ -5,7 +5,7 @@ import java.util.random.*;
 import Dominio.Funcoes;
 import Dominio.Jogador;
 
-public class Sorteio {
+public class Main {
     public static void main(String[] args) {
         Funcoes funcoes = new Funcoes();
         Scanner input = new Scanner(System.in);
@@ -27,17 +27,29 @@ public class Sorteio {
             int opcao = input.nextInt();
             switch (opcao) {
                 case 1:
-                    funcoes.opcao1(jogadores, jogadoresAdicionados);
-                    jogadoresAdicionados++;
-                    break;
+                    if (jogadoresAdicionados == numeroTotalJogadores){
+                        System.out.println(" ");
+                        System.out.println("Número máximo de Jogadores atingidos!!!");
+                        System.out.println("Jogadores adicionados: "+jogadoresAdicionados+"/"+numeroTotalJogadores);
+                        System.out.println(" ");
+                        break;
+                    }
+                    else{
+                        for (int i = 0; i < numeroTotalJogadores; i++){
+                        funcoes.opcao1(jogadores, jogadoresAdicionados);
+                        jogadoresAdicionados++;
+                        System.out.println("Jogadores adicionados: "+jogadoresAdicionados+"/"+numeroTotalJogadores);
+                        }
+                        funcoes.ordenar(jogadores, jogadoresAdicionados);
+                        break;
+                    }
                 case 2:
                     funcoes.opcao2(jogadores, jogadoresAdicionados);
                     break;
                 case 3:
-                    // opcao3
+                    funcoes.opcao3(jogadores, JogadoresPorTime, numeroTotalJogadores);
                     break;
                 case 4:
-                    // Sair
                     break;
                 default:
                     System.out.println("Opção Inválida");
