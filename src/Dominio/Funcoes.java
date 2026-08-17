@@ -58,7 +58,7 @@ public class Funcoes {
 
     public void opcao3(Jogador[] jogadores, int jogadoresPorTime, int numeroTotalJogadores){
         Times times = new Times();
-        int totalTimes = (int) Math.ceil(numeroTotalJogadores / jogadoresPorTime);
+        int totalTimes = (int) Math.ceil((double) numeroTotalJogadores / jogadoresPorTime);
         Sorteador sorteio = new Sorteador();
 
         times = sorteio.sorteio(jogadores, totalTimes, numeroTotalJogadores);
@@ -71,6 +71,7 @@ public class Funcoes {
             for (int posicao = 0; posicao < times.equipes[timeX].length; posicao++){
                 System.out.println(times.equipes[timeX][posicao].nome + " - "+times.equipes[timeX][posicao].habilidade);
             }
+            System.out.println(" ");
         }
     }
 }

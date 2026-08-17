@@ -9,7 +9,7 @@ public class Sorteador {
         // INICIALIZAÇÃO DA MATRIZ
         //==========================================
         times.equipes = new Jogador[totalTimes][];
-        int jogadoresBase = numeroTotalJogadores / totalTimes;
+        int jogadoresBase = numeroTotalJogadores  / totalTimes;
         int resto = numeroTotalJogadores % totalTimes;
         for (int i = 0; i < totalTimes; i++){
             if (i < resto){
@@ -24,7 +24,7 @@ public class Sorteador {
         // Distribuição dos times
         //==========================================
 
-        for (int posicao = 0; jogadorAtual < numeroTotalJogadores; posicao++){
+        for (int posicao = 0; jogadorAtual < numeroTotalJogadores; posicao++){ // 0 a 2
             for (int timeX = 0; timeX < totalTimes; timeX++){
                 if (jogadorAtual >= numeroTotalJogadores){
                     break;
@@ -38,8 +38,8 @@ public class Sorteador {
                 }
                 if (posicao < times.equipes[timeDestino].length){
                     times.equipes[timeDestino][posicao] = jogadores[jogadorAtual];
+                    jogadorAtual++;
                 }
-                jogadorAtual++;
             }
         }
         return times;
