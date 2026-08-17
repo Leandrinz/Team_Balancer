@@ -1,6 +1,5 @@
 package Test;
 import java.util.Scanner;
-import java.util.random.*;
 
 import Dominio.Funcoes;
 import Dominio.Jogador;
