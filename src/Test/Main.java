@@ -9,25 +9,28 @@ public class Main {
         Funcoes funcoes = new Funcoes();
         Scanner input = new Scanner(System.in);
         boolean adicaoDeJogadoresFeita = false;
+        boolean sorteioFeito = false;
 
         funcoes.boas_vindas();
-        int numeroTotalJogadores = input.nextInt();
+        int numeroTotalJogadores = 0;
 
         // Recebe o numero total de jogadores (a partir de 3)
         while (true) {
-            
-
-
-
-
-            if (numeroTotalJogadores < 3){
-            System.out.println("Erro!!! Digite um número válido a partir de 3 para que o sorteio seja possível!");
-            System.out.print("Por favor, digite quantos Jogadores Deseja cadastrar: ");
-            numeroTotalJogadores = input.nextInt();
-            continue;
+            if (input.hasNextInt()){
+                numeroTotalJogadores = input.nextInt();
+                if (numeroTotalJogadores < 3){
+                System.out.println("Erro!!! Digite um número válido a partir de 3 para que o sorteio seja possível!");
+                System.out.print("Por favor, digite quantos Jogadores Deseja cadastrar: ");
+                continue;
+                }
+                else{
+                    break;
+                }
             }
             else{
-                break;
+                System.out.println("Erro! digite um número INTEIRO!!!");
+                input.next();
+                System.out.print("Por favor, digite quantos Jogadores Deseja cadastrar: ");
             }
         }
 
@@ -40,14 +43,15 @@ public class Main {
                 if (JogadoresPorTime >= numeroTotalJogadores){
                 System.out.println("Número inválido!!! O número de Jogadores por time não pode ser MAIOR ou IGUAL ao número de jogadores a serem adicionados");
                 System.out.println("Quantas Pessoas terão em cada time: ");
-                JogadoresPorTime = input.nextInt();
                 }
                 else{
                     break;
                 }
             }
             else{
-                System.out.println("Erro, digite um número INTEIRO!!!");
+                System.out.println("Erro! digite um número INTEIRO!!!");
+                input.next();
+                System.out.println("Quantas Pessoas terão em cada time: ");
             }
         }
 
@@ -58,7 +62,18 @@ public class Main {
         while (true) {
             System.out.println();
             funcoes.menu();
-            int opcao = input.nextInt();
+            int opcao = 0;
+            while (true) {
+                if (input.hasNextInt()){
+                    opcao = input.nextInt();
+                    break;
+                }
+                else{
+                    System.out.println("Erro! digite um número INTEIRO!!!");
+                    input.next();
+                    funcoes.menu();
+                }
+            }
             switch (opcao) {
                 case 1:
                     if (jogadoresAdicionados == numeroTotalJogadores){
@@ -87,11 +102,17 @@ public class Main {
                     }
                     break;
                 case 3:
-                    if (adicaoDeJogadoresFeita == false){
+                    if (sorteioFeito == false){
+                        if (adicaoDeJogadoresFeita == false){
                         System.out.println("Erro! Você ainda não adicionou os jogadores!!!");
+                        }
+                        else{
+                            funcoes.opcao3(jogadores, JogadoresPorTime, numeroTotalJogadores);
+                            sorteioFeito = true;
+                        }
                     }
                     else{
-                        funcoes.opcao3(jogadores, JogadoresPorTime, numeroTotalJogadores);
+                        System.out.println("Sorteio já foi realizado");
                     }
                     break;
                 case 4:
