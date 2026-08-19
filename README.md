@@ -5,7 +5,7 @@ Sistema em Java para organizar jogadores em times de forma equilibrada. Você ca
 ## Como funciona
 
 1. Os jogadores cadastrados são armazenados em um vetor.
-2. O usuário informa quantos times serão formados e quantos jogadores cada time deve ter.
+2. O usuário informa a quantidade total de jogadores e quantos jogadores cada time deve ter. A partir dessas informações, o sistema calcula automaticamente a quantidade de times necessária.
 3. O `Sorteador` ordena os jogadores pela habilidade e distribui entre os times no formato serpentina: o primeiro colocado vai para o time 1, o segundo para o time 2, e assim sucessivamente até o último time. Ao chegar no fim, a ordem se inverte e volta do último time para o primeiro, repetindo esse vaivém até que todos os jogadores estejam distribuídos.
 
 Esse método evita que os melhores jogadores fiquem concentrados nos primeiros times, mantendo o nível geral mais parelho.
