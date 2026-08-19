@@ -64,13 +64,17 @@ public class Funcoes {
         times = sorteio.sorteio(jogadores, totalTimes, numeroTotalJogadores);
 
         System.out.println("TIMES SORTEADOS");
+        // Exibição dos times e seu Overrall
         for(int timeX = 0; timeX < totalTimes; timeX++){
             double forcaTime = times.calculoOverrallTime(times.equipes[timeX], times.equipes[timeX].length);
+
             System.out.println("TIME "+(timeX+1)+":");
             System.out.println("Overrall: "+forcaTime);
+
             for (int posicao = 0; posicao < times.equipes[timeX].length; posicao++){
                 System.out.println(times.equipes[timeX][posicao].nome + " - "+times.equipes[timeX][posicao].habilidade);
             }
+
             System.out.println(" ");
         }
     }

@@ -1,6 +1,5 @@
 package Test;
 import java.util.Scanner;
-
 import Dominio.Funcoes;
 import Dominio.Jogador;
 
@@ -12,6 +11,7 @@ public class Main {
         boolean sorteioFeito = false;
 
         funcoes.boas_vindas();
+        int jogadoresAdicionados = 0;
         int numeroTotalJogadores = 0;
 
         // Recebe o numero total de jogadores (a partir de 3)
@@ -55,9 +55,8 @@ public class Main {
             }
         }
 
+        // Criação do array do tipo Jogador com tamanho do numero total de Jogadores
         Jogador[] jogadores = new Jogador[numeroTotalJogadores];
-
-        int jogadoresAdicionados = 0;
 
         while (true) {
             System.out.println();
